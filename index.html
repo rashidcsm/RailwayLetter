@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>বাংলাদেশ রেলওয়ে - কাজে যোগদান প্রসঙ্গে</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Serif Bengali","SolaimanLipi","Nirmala UI",serif;background:#e9ebee;color:#111;line-height:1.65}
+.app{display:flex;gap:24px;align-items:flex-start;justify-content:center;padding:20px}
+.form{width:340px;flex:none;background:#fff;border-radius:8px;padding:18px;position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;box-shadow:0 1px 4px #0002}
+label{display:block;font-weight:700;font-size:14px;margin-bottom:4px}
+textarea,input[type=date]{width:100%;font:inherit;font-size:18px;padding:8px;border:1px solid #bbb;border-radius:5px;resize:vertical;margin-bottom:14px}
+button{font:inherit;font-weight:700;padding:8px 14px;border-radius:5px;border:1px solid #006a4e;cursor:pointer;margin-right:6px}
+#print{background:#006a4e;color:#fff;width:min(420px,100%);margin:0;padding:12px 14px;font-size:18px}
+#print:disabled{opacity:.6}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:10px;background:#fff;box-shadow:0 -2px 8px #0002;text-align:center;z-index:5}
+body{padding-bottom:72px}
+.sheet.pdfmode{box-shadow:none;min-height:296mm}
+.modes{display:flex;gap:12px;padding:12px 12px 0}
+.sw{position:relative;flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;margin:0;font-size:13px;line-height:1.3;cursor:pointer}
+.sw input{position:absolute;opacity:0;width:0;height:0}
+.track{position:relative;width:38px;height:22px;border-radius:11px;background:#b5b9be;transition:background .2s;flex:none}
+.track::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px #0004}
+.sw input:checked+.track{background:#006a4e}
+.sw input:checked+.track::after{transform:translateX(16px)}
+.sw input:focus-visible+.track{outline:2px solid #006a4e;outline-offset:2px}
+.row2{display:flex;gap:2mm;margin-top:6mm}
+.row2[hidden]{display:none}
+.row2 strong{flex:none}
+.row2 .out{flex:1;min-width:0}
+.subj .out{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.nibl{margin-top:1.65em;text-decoration:underline;text-underline-offset:3px}
+.sigbox{min-height:3.3em}
+.sigbox .simg{height:22mm;max-height:none;max-width:70mm;width:auto;margin:0;object-fit:contain;object-position:left}
+.simg{display:block;max-height:20mm;max-width:100%;margin:0 auto}
+.sign:has(.simg){width:44mm}
+input[type=file]{display:block;width:100%;font-size:14px;margin-bottom:10px}
+#sheet2 .body{margin-top:1mm}
+#sheet2 .body p{text-indent:var(--ind,7mm)}
+#clear,#clear2,#no,.sgrm{background:#fff;color:#006a4e}
+dialog{margin:auto;width:min(360px,calc(100vw - 32px));border:0;border-radius:10px;padding:22px;font-family:inherit;box-shadow:0 10px 40px #0005}
+dialog::backdrop{background:#0008}
+dialog h2{font-size:20px;margin-bottom:6px}
+dialog p{font-size:16px;margin-bottom:18px}
+dialog div{display:flex;justify-content:flex-end;gap:8px}
+dialog button{margin:0}
+#yes{background:#b3261e;border-color:#b3261e;color:#fff}
+.sheet{width:210mm;min-height:297mm;flex:none;background:#fff;padding:18mm 22mm 59mm;font-size:18px;display:flex;flex-direction:column;box-shadow:0 2px 10px #0003}
+h1{text-align:center;font-size:22px;margin-bottom:11mm}
+.parties{display:flex;justify-content:space-between;align-items:flex-start;gap:10mm}
+.from,.to{max-width:70mm;min-width:0}
+.to:has(#o1:empty) strong{display:block;text-align:right}
+.out{white-space:pre-wrap;overflow-wrap:anywhere}
+.subject{font-weight:700;margin-top:11mm;display:flex;gap:2mm}
+.subject span{flex:none}
+.subject .out{flex:1;min-width:0}
+.ref{display:flex;gap:2mm;margin-top:1mm}
+.ref span:first-child{flex:none}
+.ref .out{flex:1;min-width:0}
+.greet{margin-top:9mm}
+.body{margin-top:1mm;min-height:25mm;text-align:justify}
+.body p{text-indent:7mm;white-space:pre-wrap;overflow-wrap:anywhere}
+.sign{align-self:flex-end;margin-top:10mm;width:32mm;text-align:center;border-bottom:1px dashed #777;break-inside:avoid}
+.copy{margin-top:5mm}
+.copy strong{display:block}
+.item{display:flex}
+.item span:first-child{flex:none}
+.item span:last-child{flex:1;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.last{margin-top:auto;padding-top:20mm;align-self:flex-end;break-inside:avoid}
+.last .sign{display:block;margin-top:0}
+@media (max-width:1180px){
+  .app{flex-direction:column;align-items:stretch}
+  .form{width:auto;position:static;max-height:none}
+  .preview{overflow-x:auto}
+}
+@page{size:A4;margin:18mm 22mm}
+@media print{
+  body{background:#fff}
+  .app{display:block;padding:0}
+  .form,.bar,.modes{display:none}
+  .preview{overflow:visible}
+  .sheet{width:auto;min-height:223mm;padding:0;box-shadow:none}
+}
+</style>
+</head>
+<body>
+<div class="modes">
+  <label class="sw"><input type="checkbox" id="m1" checked><span class="track"></span><span>স্টেশন থেকে কর্তৃপক্ষ</span></label>
+  <label class="sw"><input type="checkbox" id="m2"><span class="track"></span><span>শুধু কর্তৃপক্ষ</span></label>
+</div>
+<div id="view1">
+<div class="app">
+  <form class="form" onsubmit="return false">
+    <label for="t5">১. প্রেরক</label>
+    <textarea id="t5" rows="4"></textarea>
+    <label for="t1">২. প্রাপক</label>
+    <textarea id="t1" rows="4"></textarea>
+    <label for="t6">৩. বিষয়</label>
+    <textarea id="t6" rows="2"></textarea>
+    <label for="t2">৪. সূত্র</label>
+    <textarea id="t2" rows="2"></textarea>
+    <label for="t3">৫. মূল বক্তব্য ("জানানো যাইতেছে যে," এর পর)</label>
+    <textarea id="t3" rows="7"></textarea>
+    <label for="t4">৬. অনুলিপি (প্রতি লাইনে একটি, নম্বর নিজে বসবে)</label>
+    <textarea id="t4" rows="4"></textarea>
+    <label>স্বাক্ষরের স্ক্যান ছবি</label>
+    <input type="file" accept="image/*" class="sgin">
+    <button type="button" class="sgrm" hidden>ছবি সরান</button>
+    <button type="button" id="clear">সব মুছুন</button>
+  </form>
+
+  <div class="preview">
+    <main class="sheet" id="sheet1">
+      <h1>বাংলাদেশ রেলওয়ে</h1>
+      <div class="parties">
+        <div class="from"><strong>প্রেরক</strong><div class="out" id="o5"></div></div>
+        <div class="to"><strong>প্রাপক</strong><div class="out" id="o1"></div></div>
+      </div>
+      <div class="subject"><span>বিষয়ঃ</span><div class="out" id="o6"></div></div>
+      <div class="ref"><span>সূত্রঃ-</span><div class="out" id="o2"></div></div>
+      <div class="greet">জনাব</div>
+      <div class="body"><p>আপনার অবগতি ও প্রয়োজনীয় ব্যবস্থা গ্রহনের জন্য জানানো যাইতেছে যে, <span id="o3"></span></p></div>
+      <div class="sign">(স্বাক্ষর)</div>
+      <div class="copy">
+        <strong>অনুলিপি,</strong>
+        <div>অবগতি ও প্রয়োজনীয় ব্যবস্থা গ্রহনের জন্য প্রেরন করা হইল।</div>
+        <div id="o4"></div>
+      </div>
+      <div class="last"><span class="sign">(স্বাক্ষর)</span></div>
+    </main>
+  </div>
+</div>
+</div>
+<div id="view2" hidden>
+<div class="app">
+  <form class="form" onsubmit="return false">
+    <label for="v1">১. বরাবর</label>
+    <textarea id="v1" rows="4"></textarea>
+    <label for="v2">২. মাধ্যম</label>
+    <textarea id="v2" rows="2"></textarea>
+    <label for="v3">৩. বিষয়</label>
+    <textarea id="v3" rows="2"></textarea>
+    <label for="v4">৪. বিস্তারিত</label>
+    <textarea id="v4" rows="8"></textarea>
+    <label for="v5">৫. নিবেদক</label>
+    <textarea id="v5" rows="3"></textarea>
+    <label for="vd">৬. তারিখ</label>
+    <input type="date" id="vd">
+    <label>স্বাক্ষরের স্ক্যান ছবি</label>
+    <input type="file" accept="image/*" class="sgin">
+    <button type="button" class="sgrm" hidden>ছবি সরান</button>
+    <button type="button" id="clear2">সব মুছুন</button>
+  </form>
+  <div class="preview">
+    <main class="sheet" id="sheet2">
+      <div><strong>বরাবর</strong><div class="out" id="p1"></div></div>
+      <div class="row2" id="rowM"><strong>মাধ্যমঃ</strong><div class="out" id="p2"></div></div>
+      <div class="row2 subj"><strong>বিষয়ঃ-</strong><div class="out" id="p3"></div></div>
+      <div class="greet"><span id="gn">জনাব</span>,</div>
+      <div class="body"><p id="p4"></p></div>
+      <div class="nibl">নিবেদক</div>
+      <div class="sigbox" id="sb2"></div>
+      <div class="nibt out" id="p5"></div>
+      <div class="row2" id="rowD"><strong>তারিখঃ</strong><div class="out" id="pd"></div></div>
+    </main>
+  </div>
+</div>
+</div>
+<div class="bar"><button type="button" id="print">PDF ডাউনলোড (A4)</button></div>
+<dialog id="modal" aria-labelledby="mtitle">
+  <h2 id="mtitle">সব লেখা মুছবেন?</h2>
+  <p id="mp">সব বক্সের লেখা মুছে যাবে। প্রেরকের ঘরে আগের ঠিকানা এবং বিষয়ের ঘরে "কাজে যোগদান প্রসঙ্গে" ফিরে আসবে।</p>
+  <div>
+    <button type="button" id="no" autofocus>না, থাক</button>
+    <button type="button" id="yes">হ্যাঁ, মুছুন</button>
+  </div>
+</dialog>
+<script>
+const KEY = 'railway-letter';
+const ids = [1, 2, 3, 4, 5, 6];
+const defaults = { 5: 'স্টেশন মাস্টার\nহারবাং স্টেশন\nবাংলাদেশ রেলওয়ে।', 6: 'কাজে যোগদান প্রসঙ্গে' };
+const el = id => document.getElementById(id);
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+
+// প্রতিটি লাইনের আগে ১।, ২।, ৩। বসায়; খালি লাইন বাদ যায়
+function numbered(text) {
+  // নিজে দেওয়া স্পেস যেমন আছে তেমনই থাকবে
+  const lines = text.split('\n')
+    .map(l => l.trimEnd().replace(/^\s*[0-9০-৯]+\s*(?:[।)]|\.(?=\s|$))/, ''))
+    .filter(l => l.trim());
+  el('o4').replaceChildren(...lines.map((line, n) => {
+    const row = document.createElement('div');
+    row.className = 'item';
+    const no = document.createElement('span');
+    no.textContent = (n + 1).toLocaleString('bn-BD', { useGrouping: false }) + '।';
+    const body = document.createElement('span');
+    body.textContent = line;
+    row.append(no, body);
+    return row;
+  }));
+}
+
+function update() {
+  const data = {};
+  ids.forEach(i => {
+    data[i] = el('t' + i).value;
+    if (i === 4) numbered(data[i]);
+    else el('o' + i).textContent = data[i].replace(/\s+$/, '');
+  });
+  try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
+}
+ids.forEach(i => {
+  el('t' + i).value = saved[i] ?? defaults[i] ?? '';
+  el('t' + i).addEventListener('input', update);
+});
+// ---- শুধু কর্তৃপক্ষ (দ্বিতীয় পেইজ) ----
+const KEY2 = 'railway-letter-2';
+const f2 = ['v1', 'v2', 'v3', 'v4', 'v5', 'vd'];
+let saved2 = {};
+try { saved2 = JSON.parse(localStorage.getItem(KEY2)) || {}; } catch (e) {}
+
+function bnDate(v) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v);
+  if (!m) return '';
+  return new Date(+m[1], +m[2] - 1, +m[3])
+    .toLocaleDateString('bn-BD-u-nu-beng', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+function update2() {
+  const d = {};
+  f2.forEach(k => d[k] = el(k).value);
+  const t = s => s.replace(/\s+$/, '');
+  el('p1').textContent = t(d.v1);
+  el('p2').textContent = t(d.v2);
+  el('p3').textContent = t(d.v3);
+  el('p4').textContent = t(d.v4);
+  el('p5').textContent = t(d.v5);
+  el('pd').textContent = bnDate(d.vd);
+  el('rowM').hidden = !d.v2.trim();
+  el('rowD').hidden = !d.vd;
+  try { localStorage.setItem(KEY2, JSON.stringify(d)); } catch (e) {}
+}
+f2.forEach(k => {
+  el(k).value = saved2[k] ?? '';
+  el(k).addEventListener('input', update2);
+  el(k).addEventListener('change', update2);
+});
+
+// "জনাব" শব্দের প্রস্থ মেপে বিস্তারিতের প্রথম লাইন কমার নিচ থেকে শুরু করানো
+function fitIndent() {
+  const g = el('gn');
+  if (g && g.offsetWidth) el('sheet2').style.setProperty('--ind', g.offsetWidth + 'px');
+}
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitIndent);
+
+// সুইচ: একটি অন হলে অন্যটি অফ; সবসময় একটি অন থাকবে
+let mode = 1;
+function setMode(n) {
+  mode = n;
+  el('view1').hidden = n !== 1;
+  el('view2').hidden = n !== 2;
+  fitIndent();
+  el('m1').checked = n === 1;
+  el('m2').checked = n === 2;
+  window.scrollTo(0, 0);
+}
+el('m1').onchange = () => setMode(1);
+el('m2').onchange = () => setMode(2);
+
+// ---- স্বাক্ষরের স্ক্যান ছবি ----
+// ছবি ছোট করে, সাদা জমিন স্বচ্ছ করে, ফাঁকা কিনারা কেটে রাখা হয়
+const SIGKEY = 'railway-sig';
+let sig = '';
+try { sig = localStorage.getItem(SIGKEY) || ''; } catch (e) {}
+
+function sigImg() {
+  const im = new Image();
+  im.className = 'simg';
+  im.alt = '';
+  im.src = sig;
+  return im;
+}
+function applySig() {
+  document.querySelectorAll('.sign').forEach(box => {
+    if (sig) box.replaceChildren(sigImg(), '(স্বাক্ষর)');
+    else box.replaceChildren('(স্বাক্ষর)');
+  });
+  const sb = el('sb2');
+  sb.replaceChildren();
+  if (sig) sb.append(sigImg());
+  document.querySelectorAll('.sgrm').forEach(b => b.hidden = !sig);
+  try {
+    if (sig) localStorage.setItem(SIGKEY, sig); else localStorage.removeItem(SIGKEY);
+  } catch (e) {}
+}
+function processSig(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, 480 / img.naturalWidth);
+      const w = Math.max(1, Math.round(img.naturalWidth * k));
+      const h = Math.max(1, Math.round(img.naturalHeight * k));
+      const c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      const g = c.getContext('2d');
+      g.drawImage(img, 0, 0, w, h);
+      URL.revokeObjectURL(url);
+      const px = g.getImageData(0, 0, w, h), a = px.data;
+      let x0 = w, y0 = h, x1 = -1, y1 = -1;
+      for (let i = 0; i < a.length; i += 4) {
+        const l = (a[i] + a[i + 1] + a[i + 2]) / 3;
+        a[i + 3] = Math.round(Math.max(0, Math.min(1, (225 - l) / 75)) * a[i + 3]);
+        if (a[i + 3] > 30) {
+          const p = i / 4, x = p % w, y = (p - x) / w;
+          if (x < x0) x0 = x; if (x > x1) x1 = x;
+          if (y < y0) y0 = y; if (y > y1) y1 = y;
+        }
+      }
+      if (x1 < 0) { reject(new Error('empty')); return; }
+      g.putImageData(px, 0, 0);
+      const cw = x1 - x0 + 1, ch = y1 - y0 + 1;
+      const o = document.createElement('canvas');
+      o.width = cw; o.height = ch;
+      o.getContext('2d').drawImage(c, x0, y0, cw, ch, 0, 0, cw, ch);
+      resolve(o.toDataURL('image/png'));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('img')); };
+    img.src = url;
+  });
+}
+document.querySelectorAll('.sgin').forEach(inp => {
+  inp.onchange = async () => {
+    const f = inp.files && inp.files[0];
+    if (!f) return;
+    try { sig = await processSig(f); applySig(); }
+    catch (e) { alert('ছবিটি পড়া যায়নি। অন্য একটি ছবি দিয়ে দেখুন।'); }
+    inp.value = '';
+  };
+});
+document.querySelectorAll('.sgrm').forEach(b => b.onclick = () => { sig = ''; applySig(); });
+
+// ---- PDF ----
+// App Inventor-এর WebViewer থেকে Chrome-এ খুলতে এই পেজটি যেখানে হোস্ট করা আছে তার লিংক এখানে বসান
+// যেমন: 'https://yourname.github.io/railwayletter.html'
+const HOSTED_URL = '';
+
+function encodeData(d) {
+  const bytes = new TextEncoder().encode(JSON.stringify(d));
+  let s = '';
+  bytes.forEach(b => s += String.fromCharCode(b));
+  return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function decodeData(h) {
+  let s = h.replace(/-/g, '+').replace(/_/g, '/');
+  while (s.length % 4) s += '=';
+  const bin = atob(s);
+  return JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))));
+}
+const inApp = () => window.AppInventor && typeof window.AppInventor.setWebViewString === 'function';
+
+async function downloadPdf() {
+  const btn = el('print'), old = btn.textContent, sheet = document.getElementById(mode === 1 ? 'sheet1' : 'sheet2');
+  btn.disabled = true;
+  btn.textContent = 'PDF তৈরি হচ্ছে...';
+  try {
+    if (!window.html2pdf) throw new Error('html2pdf missing');
+    if (document.fonts && document.fonts.ready) await document.fonts.ready;
+    if (mode === 2) fitIndent();
+    await Promise.all([...sheet.querySelectorAll('img')].map(i => i.decode ? i.decode().catch(() => {}) : 0));
+    sheet.classList.add('pdfmode');
+    await html2pdf().set({
+      margin: 0,
+      filename: 'railway-letter.pdf',
+      image: { type: 'jpeg', quality: 0.98 },
+      html2canvas: { scale: 2, useCORS: true, scrollX: 0, scrollY: 0 },
+      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+    }).from(sheet).save();
+  } catch (e) {
+    alert('PDF তৈরি করা যায়নি। ইন্টারনেট সংযোগ আছে কিনা দেখুন।');
+  } finally {
+    sheet.classList.remove('pdfmode');
+    btn.disabled = false;
+    btn.textContent = old;
+  }
+}
+
+el('print').onclick = () => {
+  if (!inApp()) return downloadPdf();          // সাধারণ Chrome-এ সরাসরি ডাউনলোড
+  if (!HOSTED_URL) { alert('HOSTED_URL সেট করা নেই'); return; }
+  const d = { m: mode, sig };
+  [...ids.map(i => 't' + i), ...f2].forEach(k => d[k] = el(k).value);
+  // App Inventor-এ এটি WebViewString হিসেবে পৌঁছাবে; সেখান থেকে Chrome খোলা হবে
+  window.AppInventor.setWebViewString('PRINT|' + HOSTED_URL + '#d=' + encodeData(d));
+};
+
+// Chrome-এ লিংক খুললে ডেটা বসিয়ে নিজে থেকেই PDF ডাউনলোড শুরু হবে
+let autoPdf = false;
+const hm = location.hash.match(/^#d=(.+)$/);
+if (hm) {
+  try {
+    const d = decodeData(hm[1]);
+    [...ids.map(i => 't' + i), ...f2].forEach(k => { if (d[k] !== undefined) el(k).value = d[k]; });
+    setMode(d.m === 2 ? 2 : 1);
+    if (typeof d.sig === 'string' && d.sig.startsWith('data:image/png')) sig = d.sig;
+    autoPdf = true;
+  } catch (e) {}
+}
+function openClear() {
+  el('mp').textContent = mode === 1
+    ? 'সব বক্সের লেখা মুছে যাবে। প্রেরকের ঘরে আগের ঠিকানা এবং বিষয়ের ঘরে "কাজে যোগদান প্রসঙ্গে" ফিরে আসবে।'
+    : 'সব বক্সের লেখা ও তারিখ মুছে যাবে।';
+  el('modal').showModal();
+}
+el('clear').onclick = openClear;
+el('clear2').onclick = openClear;
+el('no').onclick = () => el('modal').close();
+el('yes').onclick = () => {
+  if (mode === 1) {
+    ids.forEach(i => el('t' + i).value = defaults[i] ?? '');
+    update();
+  } else {
+    f2.forEach(k => el(k).value = '');
+    update2();
+  }
+  el('modal').close();
+};
+update();
+update2();
+applySig();
+if (autoPdf) {
+  history.replaceState(null, '', location.pathname + location.search);
+  window.addEventListener('load', () => setTimeout(downloadPdf, 500));
+}
+</script>
+</body>
+</html>
